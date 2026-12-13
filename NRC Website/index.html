@@ -40,6 +40,7 @@
     "url": "https://nrculture.com/",
     "logo": "https://nrculture.com/assets/nrc-logo-2026-transparent.png",
     "sameAs": ["https://www.instagram.com/nextreachculture/"],
+    "email": "business@nrculture.com",
     "address": [
       {
         "@type": "PostalAddress",
@@ -59,14 +60,12 @@
       {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "email": "nrbrandculture@gmail.com",
         "telephone": "+91-97017-42244",
         "areaServed": "IN"
       },
       {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "email": "business@nrculture.com",
         "telephone": "+1-520-300-0364",
         "areaServed": "US"
       }
@@ -1971,20 +1970,6 @@
       padding: 20px 0 2px;
     }
 
-    /* Secondary text link (e.g. "Open in Apple Maps") nested under a value */
-    #brand-audit .audit-contact-value small a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-color: rgba(138,112,96,.45);
-      text-underline-offset: 2px;
-      transition: color 0.3s ease;
-    }
-
-    #brand-audit .audit-contact-value small a:hover,
-    #brand-audit .audit-contact-value small a:focus-visible {
-      color: var(--champagne-light);
-    }
-
     /* Right column — form panel */
     #brand-audit .audit-panel {
       border-left: 1px solid rgba(138,112,96,.35);
@@ -3268,11 +3253,10 @@
         </div>
 
         <div class="audit-contact-details audit-reveal" style="--audit-delay:270ms">
-          <div class="audit-contact-group-label">India</div>
           <div class="audit-contact-row">
             <span class="audit-contact-label">Email</span>
             <span class="audit-contact-value">
-              <a class="audit-contact-link" href="mailto:nrbrandculture@gmail.com">nrbrandculture@gmail.com</a>
+              <a class="audit-contact-link" href="mailto:business@nrculture.com">business@nrculture.com</a>
             </span>
           </div>
           <div class="audit-contact-row">
@@ -3284,8 +3268,30 @@
                  rel="noopener noreferrer">@nextreachculture</a>
             </span>
           </div>
+
+          <div class="audit-contact-group-label">United States</div>
           <div class="audit-contact-row">
-            <span class="audit-contact-label">WhatsApp</span>
+            <span class="audit-contact-label">Address</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link"
+                 href="https://www.google.com/maps/search/?api=1&amp;query=1530+E+Williams+Field+Rd%2C+Ste+201%2C+Gilbert%2C+AZ+85295%2C+USA"
+                 target="_blank"
+                 rel="noopener noreferrer">1530 E Williams Field Rd, Ste 201, Gilbert, AZ 85295, USA</a>
+            </span>
+          </div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">Contact</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link"
+                 href="https://wa.me/15203000364"
+                 target="_blank"
+                 rel="noopener noreferrer">+1 (520) 300-0364</a>
+            </span>
+          </div>
+
+          <div class="audit-contact-group-label">India</div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">Contact</span>
             <span class="audit-contact-value">
               <a class="audit-contact-link"
                  href="https://wa.me/919701742244"
@@ -3298,33 +3304,6 @@
             <span class="audit-contact-value">
               Hyderabad, India
               <small>Working with brands globally.</small>
-            </span>
-          </div>
-
-          <div class="audit-contact-group-label">United States</div>
-          <div class="audit-contact-row">
-            <span class="audit-contact-label">Address</span>
-            <span class="audit-contact-value">
-              <a class="audit-contact-link"
-                 href="https://www.google.com/maps/search/?api=1&amp;query=1530+E+Williams+Field+Rd%2C+Ste+201%2C+Gilbert%2C+AZ+85295%2C+USA"
-                 target="_blank"
-                 rel="noopener noreferrer">1530 E Williams Field Rd, Ste 201, Gilbert, AZ 85295, USA</a>
-              <small><a href="https://maps.apple.com/?address=1530%20E%20Williams%20Field%20Rd%2C%20Ste%20201%2C%20Gilbert%2C%20AZ%2085295%2C%20USA" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></small>
-            </span>
-          </div>
-          <div class="audit-contact-row">
-            <span class="audit-contact-label">Email</span>
-            <span class="audit-contact-value">
-              <a class="audit-contact-link" href="mailto:business@nrculture.com">business@nrculture.com</a>
-            </span>
-          </div>
-          <div class="audit-contact-row">
-            <span class="audit-contact-label">WhatsApp</span>
-            <span class="audit-contact-value">
-              <a class="audit-contact-link"
-                 href="https://wa.me/15203000364"
-                 target="_blank"
-                 rel="noopener noreferrer">+1 (520) 300-0364</a>
             </span>
           </div>
         </div>
@@ -3399,7 +3378,7 @@
 
           <button type="submit" class="btn-primary audit-submit">Book a Discovery Call</button>
           <p class="audit-error-msg" id="audit-error-msg" tabindex="-1" aria-live="assertive">
-            We couldn't submit your request right now. Please try again in a moment or contact us directly at <a href="mailto:nrbrandculture@gmail.com">nrbrandculture@gmail.com</a>.
+            We couldn't submit your request right now. Please try again in a moment or contact us directly at <a href="mailto:business@nrculture.com">business@nrculture.com</a>.
           </p>
         </form>
 
@@ -4167,7 +4146,7 @@
       function showRecoverableError() {
         if (!errMsg) return;
         errMsg.innerHTML = "We couldn't submit your request right now. Please try again in a moment or contact us directly at " +
-          '<a href="mailto:nrbrandculture@gmail.com">nrbrandculture@gmail.com</a>.';
+          '<a href="mailto:business@nrculture.com">business@nrculture.com</a>.';
         errMsg.style.display = 'block';
         errMsg.focus();
       }
