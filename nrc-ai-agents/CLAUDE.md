@@ -34,3 +34,12 @@ Seven additional skills (`banner-design`, `brand`, `design-system`, `design`, `s
 - Do not let it introduce its own macrostructure/theme/nav/footer picks, or write `tokens.css`/`design.md`, in a way that overrides or fragments NRC's established champagne/ivory/sage/bronze/charcoal/dark palette, typography, or single-file vanilla HTML/CSS/JS + Vite + Three.js stack.
 - Only invoke it when explicitly asked by name or for one of its specific verbs. Its `audit` verb is read-only (no edits) and is the lowest-risk entry point if ever exercised on NRC.
 - See `skills.md` for full detail, including its different install mechanism (the `skills` CLI, not a manual copy) and its optional third-party image-generation tier (no API keys configured in this project).
+
+## GSAP Skills (installed, not approved for automatic NRC use)
+
+Eight skills (`gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils`; source: `greensock/gsap-skills`, official GreenSock repo) were installed via `npx skills add` using the same mechanism as Hallmark — content at `.agents/skills/gsap-*/`, symlinked into `.claude/skills/gsap-*/`, tracked in `skills-lock.json`. Not part of the approved NRC selection above and not curated.
+
+- These are reference/pattern skills (not competing design authorities like Hallmark/UI-UX-Pro-Max).
+- `gsap` **is** a project dependency (`NRC Website/package.json`) — approved specifically and only for the Founder section's (`#about`) one-shot light-sweep animation (`gsap.to()` on `.founder-glass-light`, gated behind `IntersectionObserver` and `prefers-reduced-motion`). That approval does not extend elsewhere: do not use GSAP (or expand the existing Founder usage) in any other section, and do not add further GSAP-based animation anywhere on the site, without separate explicit approval each time.
+- `gsap-react` and `gsap-frameworks` are moot for NRC (vanilla JS, no React/Vue/Svelte).
+- Only invoke when explicitly asked about GSAP or animation work by name. See `skills.md` for the full per-skill breakdown.
