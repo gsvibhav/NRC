@@ -30,6 +30,49 @@
   <meta name="twitter:image" content="assets/nrc-social-card-1200x630.png" />
   <meta name="twitter:image:alt" content="Next Reach Culture logo" />
 
+  <!-- Structured data: Organization + both office locations/contact points -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Next Reach Culture",
+    "alternateName": "NRC",
+    "url": "https://nrculture.com/",
+    "logo": "https://nrculture.com/assets/nrc-logo-2026-transparent.png",
+    "sameAs": ["https://www.instagram.com/nextreachculture/"],
+    "email": "business@nrculture.com",
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Hyderabad",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "1530 E Williams Field Rd, Ste 201",
+        "addressLocality": "Gilbert",
+        "addressRegion": "AZ",
+        "postalCode": "85295",
+        "addressCountry": "US"
+      }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+91-97017-42244",
+        "areaServed": "IN"
+      },
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+1-520-300-0364",
+        "areaServed": "US"
+      }
+    ]
+  }
+  </script>
+
   <!-- Favicon / touch icon -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -904,99 +947,60 @@
     }
 
     .founder-inner {
-      max-width: 1200px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 0 72px;
-      display: grid;
-      grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.1fr);
-      gap: 96px;
-      align-items: center;
+      padding: 0 40px;
     }
 
-    .founder-image-panel {
+    .founder-label {
+      margin-bottom: 28px;
+    }
+
+    .founder-reveal-stage {
       position: relative;
-      min-height: 640px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 64px;
-      background:
-        linear-gradient(135deg, rgba(248,243,236,0.98), rgba(245,240,232,0.88)),
-        var(--ivory);
+      display: flow-root;
       isolation: isolate;
     }
 
-    .founder-image-panel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(245,240,232,0.74) 0%, rgba(245,240,232,0.20) 34%, transparent 62%),
-        radial-gradient(circle at 20% 12%, rgba(125,140,114,0.10), transparent 38%),
-        radial-gradient(circle at 86% 78%, rgba(184,151,128,0.15), transparent 42%);
-      z-index: 1;
-    }
-
-    .founder-image-panel::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, rgba(160,130,104,0.10), transparent 20%, transparent 80%, rgba(125,140,114,0.08));
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .founder-logo-art {
-      position: relative;
-      z-index: 0;
-      width: min(100%, 520px);
-      height: auto;
-      display: block;
-      filter: saturate(0.86) contrast(0.96);
-      opacity: 0.92;
-      mix-blend-mode: multiply;
-    }
-
-    .founder-mark {
-      position: absolute;
-      left: 34px;
-      top: 30px;
-      z-index: 2;
-      font-family: 'Inter', 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--charcoal-muted);
-    }
-
-    .founder-caption {
-      position: absolute;
-      left: 34px;
-      bottom: 42px;
-      right: 34px;
-      z-index: 2;
-      max-width: 260px;
-      font-family: 'Inter', 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 300;
-      line-height: 1.9;
-      color: var(--charcoal-muted);
-    }
-
-    .founder-content {
-      padding: 12px 0 12px 52px;
-      border-left: 1px solid rgba(125,140,114,0.12);
-    }
-
     .founder-headline {
+      position: relative;
+      z-index: 1;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(44px, 4.9vw, 72px);
+      font-size: clamp(40px, 5.6vw, 68px);
       font-weight: 300;
-      line-height: 1.06;
+      line-height: 1.1;
       color: var(--charcoal);
-      margin: 20px 0 34px;
+      margin: 0 0 34px;
+    }
+
+    /* Architectural glass: a permanent material fact, never removed,
+       never blurred, never touching how the belief statement itself
+       renders — a faint tint and a single hairline edge, nothing more.
+       This layer never needs to disappear because it never obscures
+       anything; the words behind it are always at full clarity. */
+    .founder-glass {
+      position: absolute;
+      inset: -20px -22px 30px -22px;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(248,243,236,0.07), rgba(235,227,214,0.04));
+      border-top: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* The one thing that ever moves: a single, brief catch of light
+       across the pane — the instant real glass would betray its own
+       presence under shifting light, then go quiet again. Fires once,
+       off-center (light glances off an edge, it doesn't flood a
+       surface evenly), blended with soft-light rather than plain
+       opacity so it reads as illumination, not as a painted shape. */
+    .founder-glass-light {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 70% at 78% 18%, rgba(255,255,255,0.6), transparent 65%);
+      opacity: 0;
+      mix-blend-mode: soft-light;
+      will-change: opacity;
     }
 
     .founder-headline em {
@@ -1010,23 +1014,18 @@
       font-weight: 300;
       line-height: 1.9;
       color: rgba(42,36,32,0.68);
-      margin-bottom: 36px;
-      max-width: 620px;
+      margin-bottom: 22px;
+      max-width: 600px;
     }
 
     .founder-copy {
-      display: grid;
-      gap: 24px;
-      margin-bottom: 58px;
-    }
-
-    .founder-copy p {
       font-family: 'Inter', 'Montserrat', sans-serif;
       font-size: 14px;
       font-weight: 300;
       line-height: 2.05;
       color: var(--charcoal-muted);
-      max-width: 610px;
+      margin-bottom: 50px;
+      max-width: 600px;
     }
 
     .founder-belief-grid {
@@ -1034,11 +1033,11 @@
       grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid rgba(125,140,114,0.18);
       border-bottom: 1px solid rgba(160,130,104,0.14);
-      margin-bottom: 50px;
+      margin-bottom: 44px;
     }
 
     .founder-belief {
-      padding: 32px 24px;
+      padding: 28px 22px;
       border-left: 1px solid rgba(160,130,104,0.14);
     }
 
@@ -1060,7 +1059,7 @@
 
     .founder-belief p {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 300;
       line-height: 1.32;
       color: rgba(42,36,32,0.78);
@@ -1086,7 +1085,7 @@
 
     .founder-client {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 300;
       letter-spacing: 0.5px;
       color: var(--charcoal-muted);
@@ -1107,32 +1106,8 @@
       display: none;
     }
 
-    .founder-reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition:
-        opacity 0.85s cubic-bezier(0.16,1,0.3,1),
-        transform 0.85s cubic-bezier(0.16,1,0.3,1);
-      transition-delay: var(--founder-delay, 0ms);
-    }
-
-    .founder-reveal.founder-in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     @media (max-width: 960px) {
       #about { padding: 110px 0; }
-
-      .founder-inner {
-        grid-template-columns: 1fr;
-        gap: 56px;
-        padding: 0 40px;
-      }
-
-      .founder-image-panel {
-        min-height: 520px;
-      }
 
       .founder-belief-grid {
         grid-template-columns: 1fr;
@@ -1141,17 +1116,11 @@
       .founder-belief,
       .founder-belief:first-child {
         border-left: none;
-        padding: 26px 0;
+        padding: 24px 0;
       }
 
       .founder-belief + .founder-belief {
         border-top: 1px solid rgba(125,140,114,0.10);
-      }
-
-      /* Remove accent line on mobile — column is now full width */
-      .founder-content {
-        border-left: none;
-        padding-left: 0;
       }
     }
 
@@ -1159,31 +1128,10 @@
       #about { padding: 96px 0; }
 
       .founder-inner {
-        padding: 0 28px;
-        gap: 44px;
-      }
-
-      .founder-image-panel {
-        min-height: 460px;
-      }
-
-      .founder-mark {
-        left: 26px;
-      }
-
-      .founder-image-panel {
-        padding: 34px;
-      }
-
-      .founder-caption {
-        left: 26px;
-        right: 26px;
-        bottom: 30px;
-        max-width: 280px;
+        padding: 0 26px;
       }
     }
 
-    /* ── SELECTED WORK ── */
     /* ── SELECTED WORK ── */
     #portfolio {
       background: var(--ivory);
@@ -2008,6 +1956,18 @@
     #brand-audit .audit-contact-link:hover {
       color: var(--bone);
       border-bottom-color: var(--champagne-light);
+    }
+
+    /* Country sub-heading inside the contact list (India / United States) */
+    #brand-audit .audit-contact-group-label {
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bone);
+      opacity: 0.5;
+      padding: 20px 0 2px;
     }
 
     /* Right column — form panel */
@@ -2904,7 +2864,6 @@
 
       /* Scroll-triggered section reveals: content stays visible even if
          the IntersectionObserver never adds the -in class. */
-      .founder-reveal,
       .work-reveal,
       .method-reveal,
       .audit-reveal,
@@ -3125,50 +3084,45 @@
   <!-- FOUNDER -->
   <div id="about">
     <div class="founder-inner">
-      <div class="founder-image-panel founder-reveal" style="--founder-delay:0ms">
-        <div class="founder-mark">Founder-Led Studio</div>
-        <img class="founder-logo-art" src="assets/nrc-logo-2026-transparent.png" alt="" />
-        <p class="founder-caption">Built closely, led personally, and shaped around the brands willing to become more exacting about how they are seen.</p>
-      </div>
+      <div class="section-label founder-label">Founder</div>
 
-      <div class="founder-content">
-        <div class="section-label founder-reveal" style="--founder-delay:80ms">Founder</div>
-        <h2 class="founder-headline founder-reveal" style="--founder-delay:160ms">
+      <div class="founder-reveal-stage">
+        <h2 class="founder-headline">
           NRC exists for the brands that have outgrown the way they are being <em>perceived</em>.
         </h2>
-        <p class="founder-lede founder-reveal" style="--founder-delay:250ms">
-          The studio began with a simple frustration: too many strong businesses were being judged by weak signals.
-        </p>
-
-        <div class="founder-copy founder-reveal" style="--founder-delay:340ms">
-          <p>There are founders, teams and products doing meaningful work, but their brand still feels underbuilt: the message changes from channel to channel, the content does not carry the weight of the offer, and the digital experience asks people to trust before it has earned that trust.</p>
-          <p>NRC was created to close that gap. Not by making brands louder, but by making them clearer. We look at what a business actually delivers, what the market currently understands, and what needs to change so perception finally catches up to reality.</p>
-          <p>Because NRC is early-stage, the work is still close to the founder. That means fewer layers, sharper conversations and a direct relationship with the thinking behind the output.</p>
+        <div class="founder-glass" aria-hidden="true">
+          <div class="founder-glass-light"></div>
         </div>
+      </div>
 
-        <div class="founder-belief-grid founder-reveal" style="--founder-delay:430ms">
-          <div class="founder-belief">
-            <div class="founder-belief-label">Why</div>
-            <p>Good work deserves a brand that can hold its value.</p>
-          </div>
-          <div class="founder-belief">
-            <div class="founder-belief-label">Belief</div>
-            <p>Clarity beats volume. Always.</p>
-          </div>
-          <div class="founder-belief">
-            <div class="founder-belief-label">Standard</div>
-            <p>Nothing should be created without a reason it needs to exist.</p>
-          </div>
-        </div>
+      <p class="founder-lede">
+        The studio began with a simple frustration: too many strong businesses were being judged by weak signals.
+      </p>
 
-        <div class="founder-clients founder-reveal" style="--founder-delay:520ms">
-          <div class="founder-clients-label">Experience across early brand and growth work</div>
-          <span class="founder-client">LaFee</span>
-          <span class="founder-client">Slides Jewels</span>
-          <span class="founder-client">NUUD</span>
-          <span class="founder-client">Miraki</span>
-          <span class="founder-client">Pusca Jewels</span>
+      <p class="founder-copy">NRC exists to close that gap — not by making brands louder, but by making them clearer: looking at what a business actually delivers, what the market currently understands, and closing the distance between the two.</p>
+
+      <div class="founder-belief-grid">
+        <div class="founder-belief">
+          <div class="founder-belief-label">Why</div>
+          <p>Good work deserves a brand that can hold its value.</p>
         </div>
+        <div class="founder-belief">
+          <div class="founder-belief-label">Belief</div>
+          <p>Clarity beats volume. Always.</p>
+        </div>
+        <div class="founder-belief">
+          <div class="founder-belief-label">Standard</div>
+          <p>Nothing should be created without a reason it needs to exist.</p>
+        </div>
+      </div>
+
+      <div class="founder-clients">
+        <div class="founder-clients-label">Experience across early brand and growth work</div>
+        <span class="founder-client">LaFee</span>
+        <span class="founder-client">Slides Jewels</span>
+        <span class="founder-client">NUUD</span>
+        <span class="founder-client">Miraki</span>
+        <span class="founder-client">Pusca Jewels</span>
       </div>
     </div>
   </div>
@@ -3302,7 +3256,7 @@
           <div class="audit-contact-row">
             <span class="audit-contact-label">Email</span>
             <span class="audit-contact-value">
-              <a class="audit-contact-link" href="mailto:nrbrandculture@gmail.com">nrbrandculture@gmail.com</a>
+              <a class="audit-contact-link" href="mailto:business@nrculture.com">business@nrculture.com</a>
             </span>
           </div>
           <div class="audit-contact-row">
@@ -3314,8 +3268,30 @@
                  rel="noopener noreferrer">@nextreachculture</a>
             </span>
           </div>
+
+          <div class="audit-contact-group-label">United States</div>
           <div class="audit-contact-row">
-            <span class="audit-contact-label">WhatsApp</span>
+            <span class="audit-contact-label">Address</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link"
+                 href="https://www.google.com/maps/search/?api=1&amp;query=1530+E+Williams+Field+Rd%2C+Ste+201%2C+Gilbert%2C+AZ+85295%2C+USA"
+                 target="_blank"
+                 rel="noopener noreferrer">1530 E Williams Field Rd, Ste 201, Gilbert, AZ 85295, USA</a>
+            </span>
+          </div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">Contact</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link"
+                 href="https://wa.me/15203000364"
+                 target="_blank"
+                 rel="noopener noreferrer">+1 (520) 300-0364</a>
+            </span>
+          </div>
+
+          <div class="audit-contact-group-label">India</div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">Contact</span>
             <span class="audit-contact-value">
               <a class="audit-contact-link"
                  href="https://wa.me/919701742244"
@@ -3324,7 +3300,7 @@
             </span>
           </div>
           <div class="audit-contact-row">
-            <span class="audit-contact-label">Based</span>
+            <span class="audit-contact-label">Address</span>
             <span class="audit-contact-value">
               Hyderabad, India
               <small>Working with brands globally.</small>
@@ -3402,7 +3378,7 @@
 
           <button type="submit" class="btn-primary audit-submit">Book a Discovery Call</button>
           <p class="audit-error-msg" id="audit-error-msg" tabindex="-1" aria-live="assertive">
-            We couldn't submit your request right now. Please try again in a moment or contact us directly at <a href="mailto:nrbrandculture@gmail.com">nrbrandculture@gmail.com</a>.
+            We couldn't submit your request right now. Please try again in a moment or contact us directly at <a href="mailto:business@nrculture.com">business@nrculture.com</a>.
           </p>
         </form>
 
@@ -3439,7 +3415,8 @@
             <img src="assets/nrc-logo-2026-transparent.png" alt="Next Reach Culture" />
           </div>
           <p class="footer-tagline">Content that connects.<br>Culture that converts.</p>
-          <p class="footer-whatsapp">WhatsApp Business<br><a href="https://wa.me/919701742244" target="_blank" rel="noopener noreferrer">+91 9701742244</a></p>
+          <p class="footer-whatsapp">WhatsApp Business — India<br><a href="https://wa.me/919701742244" target="_blank" rel="noopener noreferrer">+91 9701742244</a></p>
+          <p class="footer-whatsapp">WhatsApp Business — United States<br><a href="https://wa.me/15203000364" target="_blank" rel="noopener noreferrer">+1 (520) 300-0364</a></p>
         </div>
 
       </div>
@@ -3453,6 +3430,8 @@
 
   <!-- HERO CHARACTER -->
 <script type="module">
+    import { gsap } from 'gsap';
+
     // Selected Work gallery (self-initializing; reads client data from
     // the semantic .work-data-list markup).
     import './src/portfolio-gallery.js';
@@ -3621,20 +3600,46 @@
     })();
 
     // ────────────────────────────────────────────────
-    // FOUNDER — Scroll-triggered reveal
+    // FOUNDER — the glass never changes and never obscures the
+    // belief statement; the headline is at full clarity in every
+    // state, always. The only motion in the section is a single,
+    // brief catch of light crossing the pane once, the instant
+    // the section is read — the moment real glass would betray
+    // its own presence under shifting light, before going quiet
+    // again for good. One emotional beat, fired once, settled
+    // permanently. No obstruction of any kind ever exists if
+    // JavaScript is unavailable or the visitor prefers reduced
+    // motion — there is nothing to lose by skipping it.
     // ────────────────────────────────────────────────
     (function () {
       const section = document.getElementById('about');
       if (!section) return;
-      const reveals = section.querySelectorAll('.founder-reveal');
-      if (!reveals.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const light = section.querySelector('.founder-glass-light');
+      if (!light) return;
+
+      let played = false;
+
+      function play() {
+        if (played) return;
+        played = true;
+        io.disconnect();
+
+        gsap.to(light, {
+          opacity: 0.5,
+          duration: 0.9,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: 1
+        });
+      }
+
       const io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          reveals.forEach(function (el) { el.classList.add('founder-in'); });
-          io.disconnect();
+          if (entry.isIntersecting) play();
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.3 });
       io.observe(section);
     })();
 
@@ -4141,7 +4146,7 @@
       function showRecoverableError() {
         if (!errMsg) return;
         errMsg.innerHTML = "We couldn't submit your request right now. Please try again in a moment or contact us directly at " +
-          '<a href="mailto:nrbrandculture@gmail.com">nrbrandculture@gmail.com</a>.';
+          '<a href="mailto:business@nrculture.com">business@nrculture.com</a>.';
         errMsg.style.display = 'block';
         errMsg.focus();
       }
