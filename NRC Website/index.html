@@ -30,6 +30,50 @@
   <meta name="twitter:image" content="assets/nrc-social-card-1200x630.png" />
   <meta name="twitter:image:alt" content="Next Reach Culture logo" />
 
+  <!-- Structured data: Organization + both office locations/contact points -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Next Reach Culture",
+    "alternateName": "NRC",
+    "url": "https://nrculture.com/",
+    "logo": "https://nrculture.com/assets/nrc-logo-2026-transparent.png",
+    "sameAs": ["https://www.instagram.com/nextreachculture/"],
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Hyderabad",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "1530 E Williams Field Rd, Ste 201",
+        "addressLocality": "Gilbert",
+        "addressRegion": "AZ",
+        "postalCode": "85295",
+        "addressCountry": "US"
+      }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "nrbrandculture@gmail.com",
+        "telephone": "+91-97017-42244",
+        "areaServed": "IN"
+      },
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "business@nrculture.com",
+        "telephone": "+1-520-300-0364",
+        "areaServed": "US"
+      }
+    ]
+  }
+  </script>
+
   <!-- Favicon / touch icon -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -1915,6 +1959,32 @@
       border-bottom-color: var(--champagne-light);
     }
 
+    /* Country sub-heading inside the contact list (India / United States) */
+    #brand-audit .audit-contact-group-label {
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bone);
+      opacity: 0.5;
+      padding: 20px 0 2px;
+    }
+
+    /* Secondary text link (e.g. "Open in Apple Maps") nested under a value */
+    #brand-audit .audit-contact-value small a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(138,112,96,.45);
+      text-underline-offset: 2px;
+      transition: color 0.3s ease;
+    }
+
+    #brand-audit .audit-contact-value small a:hover,
+    #brand-audit .audit-contact-value small a:focus-visible {
+      color: var(--champagne-light);
+    }
+
     /* Right column — form panel */
     #brand-audit .audit-panel {
       border-left: 1px solid rgba(138,112,96,.35);
@@ -3198,6 +3268,7 @@
         </div>
 
         <div class="audit-contact-details audit-reveal" style="--audit-delay:270ms">
+          <div class="audit-contact-group-label">India</div>
           <div class="audit-contact-row">
             <span class="audit-contact-label">Email</span>
             <span class="audit-contact-value">
@@ -3227,6 +3298,33 @@
             <span class="audit-contact-value">
               Hyderabad, India
               <small>Working with brands globally.</small>
+            </span>
+          </div>
+
+          <div class="audit-contact-group-label">United States</div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">Address</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link"
+                 href="https://www.google.com/maps/search/?api=1&amp;query=1530+E+Williams+Field+Rd%2C+Ste+201%2C+Gilbert%2C+AZ+85295%2C+USA"
+                 target="_blank"
+                 rel="noopener noreferrer">1530 E Williams Field Rd, Ste 201, Gilbert, AZ 85295, USA</a>
+              <small><a href="https://maps.apple.com/?address=1530%20E%20Williams%20Field%20Rd%2C%20Ste%20201%2C%20Gilbert%2C%20AZ%2085295%2C%20USA" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></small>
+            </span>
+          </div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">Email</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link" href="mailto:business@nrculture.com">business@nrculture.com</a>
+            </span>
+          </div>
+          <div class="audit-contact-row">
+            <span class="audit-contact-label">WhatsApp</span>
+            <span class="audit-contact-value">
+              <a class="audit-contact-link"
+                 href="https://wa.me/15203000364"
+                 target="_blank"
+                 rel="noopener noreferrer">+1 (520) 300-0364</a>
             </span>
           </div>
         </div>
@@ -3338,7 +3436,8 @@
             <img src="assets/nrc-logo-2026-transparent.png" alt="Next Reach Culture" />
           </div>
           <p class="footer-tagline">Content that connects.<br>Culture that converts.</p>
-          <p class="footer-whatsapp">WhatsApp Business<br><a href="https://wa.me/919701742244" target="_blank" rel="noopener noreferrer">+91 9701742244</a></p>
+          <p class="footer-whatsapp">WhatsApp Business — India<br><a href="https://wa.me/919701742244" target="_blank" rel="noopener noreferrer">+91 9701742244</a></p>
+          <p class="footer-whatsapp">WhatsApp Business — United States<br><a href="https://wa.me/15203000364" target="_blank" rel="noopener noreferrer">+1 (520) 300-0364</a></p>
         </div>
 
       </div>
